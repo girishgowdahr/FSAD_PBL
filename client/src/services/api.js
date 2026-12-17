@@ -1,7 +1,11 @@
 import axios from "axios";
 
+// In production the API lives on another host (set VITE_API_URL at build time,
+// e.g. https://url-shortener-api.onrender.com). In dev the Vite proxy handles /api.
+const API_ORIGIN = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+
 const api = axios.create({
-  baseURL: "/api",
+  baseURL: `${API_ORIGIN}/api`,
 });
 
 // Attach Authorization header if token exists
